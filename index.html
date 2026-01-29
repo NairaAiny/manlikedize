@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ManLikeDize Photography</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }body {
+  background-color: #0b0b0b;
+  background-image:
+    linear-gradient(rgba(11,11,11,0.9), rgba(11,11,11,0.9)),
+    url('logo.png');
+  background-repeat: repeat;
+  background-position: center;
+  background-size: 300px 300px; /* SQUARE LOGO GRID */
+  color: #eaeaea;
+  line-height: 1.7;
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: linear-gradient(90deg, var(--brand-black), #1a1a1a);
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 15px 0;
+  z-index: 1000;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.4);
+}
+
+nav a {
+  color: var(--brand-gold);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #fff;
+}
+
+header {
+  min-height: 90vh;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  text-align: center;
+  padding: 140px 10% 80px;
+  background:
+    linear-gradient(rgba(11,11,11,0.75), rgba(11,11,11,0.75)),
+    url('logo.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 420px 420px; /* CLEAN SQUARE LOGO */
+  color: #fff;
+  border-bottom: 4px solid var(--brand-gold);
+}
+
+header img {
+  width: 100%;
+  max-width: 420px;
+}
+
+header h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  color: var(--brand-gold);
+}
+
+header p {
+  color: #e0e0e0;
+  max-width: 500px;
+}
+
+section {
+  padding: 90px 10%;
+  background: transparent;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+  text-align: center;
+  color: var(--brand-gold);
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: var(--brand-gold);
+  margin: 14px auto 0;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 3px;
+  background: var(--brand-gold);
+  margin: 12px auto 0;
+}
+
+/* ABOUT */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.about img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.about p {
+  color: #555;
+  font-size: 1.05rem;
+}
+
+/* PORTFOLIO */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.portfolio-card {
+  background: rgba(0,0,0,0.55);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  border: 1px solid rgba(212,175,55,0.15);
+}
+
+.portfolio-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.portfolio-card {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.portfolio-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1; /* FORCE SQUARE IMAGES */
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.portfolio-card:hover img {
+  transform: scale(1.08);
+  filter: brightness(0.85);
+}
+
+.portfolio-card h3 {
+  padding: 15px;
+  font-size: 1.1rem;
+}
+
+/* CONTACT */
+.contact {
+  text-align: center;
+}
+
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px 10px;
+  padding: 12px 22px;
+  text-decoration: none;
+  font-weight: 500;
+  color: var(--brand-black);
+  background: var(--brand-gold);
+  border-radius: 30px;
+  transition: all 0.3s ease;
+}
+
+.contact a:hover {
+  background: #fff;
+  color: var(--brand-black);
+  transform: translateY(-2px);
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  background: rgba(0,0,0,0.85);
+  color: var(--brand-gold);
+  border-top: 2px solid var(--brand-gold);
+}
+
+@media (max-width: 900px) {
+  header, .about { grid-template-columns: 1fr; }
+  header { text-align: center; }
+}
+      /* BRAND COLORS (Black & Logo Gold) */
+:root {
+  --brand-black: #0b0b0b;
+  --brand-gold: #d4af37; /* matched close to logo gold */
+}
+
+.gold { color: var(--brand-gold); }
+
+/* ANIMATIONS */
+
+.fade-in { opacity: 0; transform: translateY(20px); transition: all 0.8s ease; }
+.fade-in.show { opacity: 1; transform: translateY(0); }
+
+/* LIGHTBOX */
+.lightbox {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(11,11,11,0.95);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border: 4px solid #c9a24d;
+  border-radius: 10px;
+}
+
+  </style>
+</head>
+<body><nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#contact">Contact</a>
+</nav><header id="home" class="fade-in">
+  <div>
+    <h1>ManLikeDize Photography</h1>
+    <p>Capturing moments with emotion, elegance and a modern creative edge. Weddings, events, family and lifestyle photography.</p>
+  </div>
+  <img src="images/IMG-20260127-WA0001.jpg" alt="ManLikeDize Logo">
+</header><section id="about" class="fade-in">
+  <h2 class="section-title">About Me</h2>
+  <div class="about">
+    <img src="images/IMG-20260127-WA0004.jpg" alt="Photographer Portrait">
+    <p>
+      I’m the creative eye behind ManLikeDize Photography. My work focuses on real moments, genuine emotions and clean storytelling. From weddings to family sessions and events, I aim to deliver timeless visuals that feel alive.
+    </p>
+  </div>
+</section><section id="portfolio" class="fade-in">
+  <h2 class="section-title">Portfolio</h2>
+  <div class="portfolio-grid">
+    <div class="portfolio-card">
+      <img src="images/IMG-20260127-WA0017.jpg" alt="aniversary Photography" onclick="openLightbox(this.src)">
+      <h3>Aniversary</h3>
+    </div>
+    <div class="portfolio-card">
+      <img src="images/IMG-20260127-WA0024.jpg" alt="Event Photography" onclick="openLightbox(this.src)">
+      <h3>Event</h3>
+    </div>
+    <div class="portfolio-card">
+      <img src="images/IMG-20260127-WA0005.jpg" alt="Family Photography" onclick="openLightbox(this.src)">
+      <h3>Family</h3>
+    </div>
+    <div class="portfolio-card">
+      <img src="images/IMG-20260127-WA0020.jpg" alt="football Photography" onclick="openLightbox(this.src)">
+      <h3>football</h3>
+    </div>
+    <div class="portfolio-card">
+      <img src="images/IMG-20260127-WA0011.jpg" alt="Friends Photography" onclick="openLightbox(this.src)">
+      <h3>Friendship</h3>
+    </div>
+    <div class="portfolio-card">
+      <img src="images/IMG-20260128-WA0004.jpg" alt="Street Photography" onclick="openLightbox(this.src)">
+      <h3>Street</h3>
+    </div>
+  </div>
+</section><section id="contact" class="contact fade-in">
+  <h2 class="section-title">Contact</h2>
+  <p>Phone: 0795319384</p>
+  <a href="https://instagram.com/its_ur_boy_abdize" target="_blank">Instagram</a>
+  <a href="https://tiktok.com/@manlikedize" target="_blank">TikTok</a>
+</section><footer>
+  © 2026 ManLikeDize Photography
+</footer><div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" />
+</div><script>
+  // Lightbox
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').style.display = 'flex';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').style.display = 'none';
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+      }
+    });
+  });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script></body>
+</html>
